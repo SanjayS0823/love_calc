@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Calculator</title>
+  <style>
+    body {
+      background: linear-gradient(to right, rgb(91, 69, 73), rgb(241, 235, 235));
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      padding: 40px;
+      color: white;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      margin: auto;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      width: 80%;
+    }
+    button {
+      background-color: #3c2329;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #c5728d;
+    }
+    h2 {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Love Calculator</h1>
+    <p>Find out your love percentage!</p>
+    <form id="loveForm">
+      <input type="text" id="name1" placeholder="Your Name" required><br>
+      <input type="text" id="name2" placeholder="Partner's Name" required><br>
+      <button type="submit">Calculate </button>
+    </form>
+    <h2 id="result"></h2>
+  </div>
+<script>
+document.getElementById("loveForm").addEventListener("submit", function(event) {
+  event.preventDefault(); 
+
+  let name1 = document.getElementById("name1").value.trim();
+  let name2 = document.getElementById("name2").value.trim();
+  let result = document.getElementById("result");
+
+  if (name1 === "" || name2 === "") {
+    result.innerText = "Please enter both names!";
+    return;
+  }
+  let lovePercent = Math.floor(Math.random() * 51) + 50;
+  let message = "";
+  if (lovePercent >= 90) {
+    message = "💍 Bega madhve maadko maga!";
+  } else if (lovePercent >= 70) {
+    message = "💖 Chances idhe, try maadu maga!";
+  } else if (lovePercent >= 50) {
+    message = "😅 Swalpa kashta ne nodko!";
+  } else {
+    message = "😢 Nadiyella bidu jeevna kashta ne!";
+  }
+
+  result.innerHTML = `
+    <p>${name1} ❤️ ${name2} = <b>${lovePercent}% compatible!</b></p>
+    <p>${message}</p>
+  `;
+});
+</script>
+</body>
+</html>
